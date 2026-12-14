@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Forces, Moments &amp; Magnetism — Grade 8 Bilingual Science (SMBP 2.4 · Module 4)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style palette tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data & diagram series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* 2. User-requested Times New Roman academic typography + crisp Thai & Mono support */
+      --font-headline: 'Times New Roman', Times, 'Sarabun', serif;
+      --font-body: 'Times New Roman', Times, 'Sarabun', serif;
+      --font-label: 'IBM Plex Mono', 'Sarabun', monospace;
+
+      /* Shape & rules */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.07em;
+
+      /* 3. Shared semantic & scale tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b36b00;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Shell layout: sticky TOC sidebar + main academic narrative */
+    .academic-shell {
+      display: grid;
+      grid-template-columns: minmax(250px, 285px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      align-items: start;
+    }
+    .academic-shell * { min-width: 0; }
+
+    /* Sticky Table of Contents Rail */
+    .toc-rail {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-md);
+    }
+    .toc-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .toc-progress-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .toc-progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .toc-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) 18px;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      border-left: 3px solid transparent;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .toc-link.active {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-left-color: var(--secondary);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .toc-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      color: transparent;
+    }
+    .toc-link.done .toc-check {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .toc-actions {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile quick contents bar (hidden on desktop) */
+    .mobile-toc-bar {
+      display: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Main narrative column */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Dossier bars & section headers */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Typography */
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1.38;
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    .thai-subtitle {
+      font-family: 'Sarabun', 'Times New Roman', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-md);
+    }
+    h2.lesson-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: var(--space-lg) 0 var(--space-sm);
+      color: var(--secondary);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 72ch;
+    }
+
+    /* Thai bilingual inline badge */
+    .thai-term {
+      display: inline-block;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.9em;
+      font-weight: 600;
+      color: var(--tertiary);
+      background: var(--tertiary-soft);
+      padding: 0.05rem 0.42rem;
+      border-radius: var(--badge-radius);
+      vertical-align: baseline;
+    }
+
+    /* Hero & Roadmap */
+    .hero-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .roadmap-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-decoration: none;
+      color: inherit;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-card:hover {
+      background: var(--surface-container);
+      transform: translateY(-2px);
+    }
+    .roadmap-card .rc-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+    .roadmap-card .rc-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .roadmap-card .rc-desc {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Guiding Research Question (RQ) Discovery Boxes */
+    .rq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .rq-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rq-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .rq-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .rq-question {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .rq-answer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      display: none;
+    }
+    .rq-answer.open {
+      display: block;
+    }
+
+    /* Figure Cards & Asymmetric Content Layouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .figure-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .figure-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-card-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Concept mini-cards */
+    .concept-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .concept-box.accent-pine { border-top: 3px solid var(--data-3); }
+    .concept-box.accent-slate { border-top: 3px solid var(--data-1); }
+    .concept-box.accent-brick { border-top: 3px solid var(--data-4); }
+    .concept-box.accent-gold { border-top: 3px solid var(--data-2); }
+
+    .formula-pill {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: var(--card-border);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Aside / Exam Trap Callout */
+    .aside-trap {
+      background: var(--surface-container);
+      border-top: 2px solid var(--data-4);
+      border-left: 4px solid var(--data-4);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .aside-trap-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--data-4);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+    table.academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.98rem;
+    }
+    table.academic-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: 1.5px solid var(--outline);
+      padding: 0.75rem 0.9rem;
+    }
+    table.academic-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.academic-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.academic-table tbody tr:hover {
+      background: var(--background);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover { background: var(--surface-container); border-color: var(--outline); }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-complete {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-complete.completed {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 140px;
+      flex: 1 1 160px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select {
+      min-height: 40px;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+    }
+    .field-select { padding-right: 1.75rem; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Readout strip */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .readout-tile {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .readout-tile .rt-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .readout-tile .rt-val {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--secondary);
+    }
+
+    /* SVG Diagram Frames */
+    .diagram-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .diagram-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      text-align: center;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Steps strip (4-step Moment solving) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Formula Sheet tiles */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .formula-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .formula-tile .eq-main {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Interactive Ask -> Reveal Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover { background: var(--surface-container); }
+    .quiz-opt-btn.selected-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.selected-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-reveal-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .quiz-reveal-box.visible { display: block; }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Status message */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .academic-shell {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .toc-rail { display: none; }
+      .mobile-toc-bar { display: block; }
+      .split-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .academic-shell { padding: var(--space-sm); gap: var(--space-lg); }
+      .hero-section { padding: var(--space-md); }
+      .figure-card { padding: var(--space-md); }
+      .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="academic-shell">
+    <!-- Sticky List of Contents Rail -->
+    <aside class="toc-rail" aria-label="List of Contents">
+      <div class="toc-header">
+        <span class="toc-label">List of Contents</span>
+        <span class="toc-progress-pill" id="toc-progress-text">0 / 6 Done</span>
+      </div>
+      <div class="toc-progress-track" aria-hidden="true">
+        <div class="toc-progress-fill" id="toc-progress-fill"></div>
+      </div>
+
+      <nav>
+        <ul class="toc-list" id="toc-list">
+          <li><a class="toc-link active" href="#unit-roadmap" data-sec="unit-roadmap"><span class="toc-num">00</span><span>Unit Roadmap</span><span class="toc-check" aria-hidden="true">&#10003;</span></a></li>
+          <li><a class="toc-link" href="#lesson-16" data-sec="lesson-16"><span class="toc-num">L16</span><span>Buoyancy &amp; Pressure</span><span class="toc-check" aria-hidden="true">&#10003;</span></a></li>
+          <li><a class="toc-link" href="#lesson-17" data-sec="lesson-17"><span class="toc-num">L17</span><span>Moments &amp; Levers</span><span class="toc-check" aria-hidden="true">&#10003;</span></a></li>
+          <li><a class="toc-link" href="#lesson-18-19" data-sec="lesson-18-19"><span class="toc-num">L18–19</span><span>Magnets &amp; Domains</span><span class="toc-check" aria-hidden="true">&#10003;</span></a></li>
+          <li><a class="toc-link" href="#lesson-20" data-sec="lesson-20"><span class="toc-num">L20</span><span>Electromagnets &amp; Generators</span><span class="toc-check" aria-hidden="true">&#10003;</span></a></li>
+          <li><a class="toc-link" href="#exam-mastery" data-sec="exam-mastery"><span class="toc-num">EXAM</span><span>Traps, Formulas &amp; Quiz</span><span class="toc-check" aria-hidden="true">&#10003;</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="toc-actions">
+        <button type="button" class="btn btn-secondary" onclick="toggleAllRQs()">Reveal / Hide All RQs</button>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+        <span class="inline-status" id="save-status">Ready for study</span>
+      </div>
+    </aside>
+
+    <!-- Main Scroll Narrative -->
+    <main class="main-column">
+
+      <!-- Mobile List of Contents Jump Strip -->
+      <div class="mobile-toc-bar">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Contents</span>
+            <span class="dossier-meta" id="mobile-progress-text">0 / 6 Completed</span>
+          </div>
+        </div>
+        <div class="control-row" style="margin-bottom:0;">
+          <div class="field-group">
+            <label class="field-label" for="mobile-jump-select">Jump to Lesson Section</label>
+            <select id="mobile-jump-select" class="field-select" onchange="jumpToSection(this.value)">
+              <option value="unit-roadmap">00 · Unit Roadmap &amp; Overview</option>
+              <option value="lesson-16">L16 · Buoyant Force &amp; Liquid Pressure (pp. 166–171)</option>
+              <option value="lesson-17">L17 · Fulcrum &amp; Principle of Moments (pp. 172–176)</option>
+              <option value="lesson-18-19">L18–19 · Magnets, Domains &amp; Earth’s Core (pp. 177–181)</option>
+              <option value="lesson-20">L20 · Electromagnets &amp; Generators (pp. 182–184)</option>
+              <option value="exam-mastery">EXAM · Differentiators, Formulas &amp; Practice Quiz</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 0: HERO & UNIT ROADMAP -->
+      <section id="unit-roadmap" class="hero-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">SMBP 2.4 · Module 4</span>
+            <span class="dossier-meta">Grade 8 Bilingual Science · Lessons 16–20 (pp. 166–184)</span>
+          </div>
+          <button type="button" class="btn btn-complete" data-complete-btn="unit-roadmap" onclick="toggleLessonDone('unit-roadmap')">Mark Intro Reviewed</button>
+        </div>
+
+        <h1 class="hero-title">Forces, Moments &amp; Magnetism</h1>
+        <p class="standfirst">An inquiry-driven interactive guide to fluid buoyancy, rotational equilibrium, atomic magnetic domains, and electromagnetic induction—built for Grade 8 Thai bilingual mastery.</p>
+        <p class="thai-subtitle">แรงลอยตัว โมเมนต์ และแม่เหล็กไฟฟ้า · State-Exam Mastery Edition</p>
+
+        <p>Every concept in Module 4 connects invisible physical pushes and turns to measurable SI equations. Use the <strong>Guiding Research Questions (RQs)</strong> in each lesson to predict the physical mechanism before testing your intuition in the live simulators below.</p>
+
+        <div class="roadmap-grid">
+          <a class="roadmap-card" href="#lesson-16">
+            <span class="rc-code">Lesson 16 · pp. 166–171</span>
+            <span class="rc-title">Buoyancy &amp; Liquid Pressure</span>
+            <span class="rc-desc">Float, hover, sink; measuring instruments; <span class="thai-term">แรงลอยตัว</span>; <em>P</em> = &rho;<em>gh</em> and <em>F</em><sub>B</sub>.</span>
+          </a>
+          <a class="roadmap-card" href="#lesson-17">
+            <span class="rc-code">Lesson 17 · pp. 172–176</span>
+            <span class="rc-title">Moments &amp; Levers</span>
+            <span class="rc-desc">Fulcrum, CW/CCW turning effect (<span class="thai-term">โมเมนต์ของแรง</span>), cm &rarr; m rule, and &Sigma;<em>M</em><sub>CW</sub> = &Sigma;<em>M</em><sub>CCW</sub>.</span>
+          </a>
+          <a class="roadmap-card" href="#lesson-18-19">
+            <span class="rc-code">Lessons 18–19 · pp. 177–181</span>
+            <span class="rc-title">Magnets &amp; Domains</span>
+            <span class="rc-desc">Magnets vs. magnetic materials, N &rarr; S fields, atomic domains, and Earth’s molten core.</span>
+          </a>
+          <a class="roadmap-card" href="#lesson-20">
+            <span class="rc-code">Lesson 20 · pp. 182–184</span>
+            <span class="rc-title">Electromagnets &amp; Generators</span>
+            <span class="rc-desc">Soft vs. hard magnetic alloys (<span class="thai-term">แม่เหล็กอ่อน / แข็ง</span>), coils, and motion-induced current.</span>
+          </a>
+          <a class="roadmap-card" href="#exam-mastery">
+            <span class="rc-code">Exam Prep · Traps &amp; Quiz</span>
+            <span class="rc-title">State-Exam Differentiators</span>
+            <span class="rc-desc">Side-by-side trap tables, 4 essential SI equations, and interactive Ask &rarr; Reveal practice.</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 1: LESSON 16 -->
+      <section id="lesson-16">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Lesson 16 · MO4-L16</span>
+            <span class="dossier-meta">Pages 166–171 · Fluid Mechanics &amp; Buoyancy</span>
+          </div>
+          <button type="button" class="btn btn-complete" data-complete-btn="lesson-16" onclick="toggleLessonDone('lesson-16')">Mark Lesson 16 Complete</button>
+        </div>
+
+        <h2 class="lesson-title">Why Heavy Ships Float While Anchors Sink: Buoyant Force &amp; Liquid Pressure</h2>
+        <p class="standfirst">Liquid pressure pushes inward from every angle and climbs linearly with depth—creating a net strictly upward buoyant force whenever bottom pressure exceeds top pressure.</p>
+
+        <!-- Guiding Research Questions -->
+        <div class="rq-grid">
+          <article class="rq-card">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Research Question 16.1</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleRQ('rq-16-1', this)">Discover Answer</button>
+            </div>
+            <p class="rq-question">How can a submarine hover completely still mid-water without rising to the surface or sinking to the seabed, and how does shape let a steel ship float?</p>
+            <div class="rq-answer" id="rq-16-1">
+              <strong>Discovery:</strong> A submarine achieves <strong>Neutral Buoyancy</strong> (<span class="thai-term">ลอยตัวสมดุล</span>) when its upward buoyant force exactly equals its downward weight (<em>F</em><sub>B</sub> = <em>W</em>). A steel ship floats because its hollow hull shape increases its <strong>submerged volume</strong> (<span class="thai-term">ปริมาตรจม</span>), displacing enough water so that <em>F</em><sub>B</sub> &ge; <em>W</em>.
+            </div>
+          </article>
+
+          <article class="rq-card">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Research Question 16.2</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleRQ('rq-16-2', this)">Discover Answer</button>
+            </div>
+            <p class="rq-question">If liquid pressure acts in <em>all</em> directions equally at a given depth, why does buoyant force push strictly <em>upward</em>?</p>
+            <div class="rq-answer" id="rq-16-2">
+              <strong>Discovery:</strong> Because liquid pressure increases with depth (<em>P</em> = &rho;<em>gh</em>), the bottom surface of any submerged object is deeper than its top surface (<em>P</em><sub>bottom</sub> &gt; <em>P</em><sub>top</sub>). Sideways horizontal forces cancel out, leaving a net upward force <em>F</em><sub>B</sub> = <em>F</em><sub>bottom</sub> &minus; <em>F</em><sub>top</sub>.
+            </div>
+          </article>
+        </div>
+
+        <!-- 3 Buoyancy States Visual & Cards -->
+        <h3 class="sub-heading">1. Buoyant Force (<span class="thai-term">แรงลอยตัว</span>): Float, Hover, or Sink?</h3>
+        <p>Buoyant force (<em>F</em><sub>B</sub>, measured in Newtons, N) is the upward force exerted by a liquid or gas on any immersed object—the same upward push that makes heavy objects feel lighter when you lift them underwater.</p>
+
+        <div class="three-col-grid">
+          <div class="concept-box accent-pine">
+            <span class="dossier-meta">State 01 · Surface</span>
+            <h4 style="margin:0.25rem 0;">Floating <span class="thai-term">การลอย</span></h4>
+            <div class="formula-pill">F<sub>B</sub> &ge; W</div>
+            <p style="font-size:0.96rem; margin-bottom:0;">The object is less dense than the liquid. Upward buoyant force supports its full weight at the surface (e.g., beach ball).</p>
+          </div>
+          <div class="concept-box accent-slate">
+            <span class="dossier-meta">State 02 · Mid-Water</span>
+            <h4 style="margin:0.25rem 0;">Neutral Buoyancy <span class="thai-term">ลอยตัวสมดุล</span></h4>
+            <div class="formula-pill">F<sub>B</sub> = W</div>
+            <p style="font-size:0.96rem; margin-bottom:0;">Forces balance perfectly; the object hovers stationary mid-water without rising or sinking (e.g., submarine).</p>
+          </div>
+          <div class="concept-box accent-brick">
+            <span class="dossier-meta">State 03 · Seabed</span>
+            <h4 style="margin:0.25rem 0;">Sinking <span class="thai-term">การจม</span></h4>
+            <div class="formula-pill">W &gt; F<sub>B</sub></div>
+            <p style="font-size:0.96rem; margin-bottom:0;">The object is denser than the liquid; downward weight overcomes upward buoyant force (e.g., iron anchor).</p>
+          </div>
+        </div>
+
+        <!-- Table 16.1: Instruments & Pressure Terms -->
+        <h3 class="sub-heading">2. Depth, Liquid Pressure &amp; Measuring Instruments (pp. 166–168)</h3>
+        <div class="table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Instrument / Term</th>
+                <th>Thai Term</th>
+                <th>What It Measures</th>
+                <th>Key Example / Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Manometer</strong></td>
+                <td><span class="thai-term">แมนอมิเตอร์</span></td>
+                <td>Pressure difference (liquid vs. air)</td>
+                <td>U-tube lab liquid pressure check</td>
+              </tr>
+              <tr>
+                <td><strong>Barometer</strong></td>
+                <td><span class="thai-term">บารอมิเตอร์</span></td>
+                <td>Atmospheric air pressure only</td>
+                <td>Mercury barometer for weather</td>
+              </tr>
+              <tr>
+                <td><strong>Pressure Gauge</strong></td>
+                <td><span class="thai-term">เกจวัดความดัน</span></td>
+                <td>Direct liquid or gas pressure</td>
+                <td>Scuba diving gear &amp; tanks</td>
+              </tr>
+              <tr>
+                <td><strong>Liquid Pressure (<em>P</em>)</strong></td>
+                <td><span class="thai-term">ความดันในของเหลว</span></td>
+                <td>Force per unit area at depth (Pa)</td>
+                <td><em>P</em> = &rho;<em>gh</em>; rises linearly with depth</td>
+              </tr>
+              <tr>
+                <td><strong>Buoyant Force (<em>F</em><sub>B</sub>)</strong></td>
+                <td><span class="thai-term">แรงลอยตัว</span></td>
+                <td>Net upward force on object (N)</td>
+                <td>Caused by <em>P</em><sub>bottom</sub> &gt; <em>P</em><sub>top</sub></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aside-trap">
+          <div class="aside-trap-label">State-Exam Trap · Direction &amp; Units</div>
+          <p style="margin-bottom:0;"><strong>Pressure (Pa = N/m²)</strong> acts in <strong>ALL directions</strong> equally at a given depth. <strong>Buoyant Force (N)</strong> acts strictly <strong>UPWARD</strong>.</p>
+        </div>
+
+        <!-- 4 Factors Affecting Buoyancy -->
+        <h3 class="sub-heading">3. Four Factors Affecting Buoyant Force (pp. 169–171)</h3>
+        <div class="two-col-grid">
+          <div class="concept-box">
+            <strong>Submerged Volume</strong> <span class="thai-term">ปริมาตรจม</span>
+            <p style="font-size:0.95rem; margin:0.35rem 0 0;">Greater volume submerged underwater displaces more fluid and produces a larger upward buoyant force.</p>
+          </div>
+          <div class="concept-box">
+            <strong>Liquid Density</strong> <span class="thai-term">ความหนาแน่น</span>
+            <p style="font-size:0.95rem; margin:0.35rem 0 0;">Denser liquids (like saltwater vs. freshwater, or orange juice at 1,050 kg/m³) exert stronger buoyant force.</p>
+          </div>
+          <div class="concept-box">
+            <strong>Shape &amp; Orientation</strong> <span class="thai-term">รูปร่าง</span>
+            <p style="font-size:0.95rem; margin:0.35rem 0 0;">Hollowing or widening a shape increases submerged volume before sinking—allowing heavy steel ships to float.</p>
+          </div>
+          <div class="concept-box">
+            <strong>Liquid Temperature</strong> <span class="thai-term">อุณหภูมิ</span>
+            <p style="font-size:0.95rem; margin:0.35rem 0 0;">Higher temperature causes thermal expansion, lowering liquid density and slightly reducing buoyant force.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Simulator 16A -->
+        <div class="figure-card" id="sim-16-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Interactive Simulator 16A · Liquid Pressure (<em>P</em> = &rho;<em>gh</em>) &amp; Buoyancy Tank</h3>
+            <span class="figure-card-sub">g = 9.8 m/s² · 1 kPa = 1,000 Pa</span>
+          </div>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="sim16-preset">Load Textbook Worked Example</label>
+              <select id="sim16-preset" class="field-select" onchange="applySim16Preset(this.value)">
+                <option value="diver">Ex 1 (p. 168): Lake Diver at 5 m (Freshwater)</option>
+                <option value="juice">Ex 2 (p. 168): Orange Juice (3,200 Pa &rarr; 0.31 m)</option>
+                <option value="fb1">Buoyancy Ex 1 (p. 169): F_bottom 5 N, F_top 2 N</option>
+                <option value="fb2">Buoyancy Ex 2 (p. 170): F_bottom 15 N, F_top 6 N</option>
+                <option value="fb3">Buoyancy Ex 3 (pp. 170–171): F_bottom 5 N, F_top 5 N</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim16-liquid">Liquid Medium (&rho; kg/m³)</label>
+              <select id="sim16-liquid" class="field-select" onchange="updateSim16()">
+                <option value="1000">Freshwater (1,000 kg/m³)</option>
+                <option value="1025">Seawater / Saltwater (1,025 kg/m³)</option>
+                <option value="1050">Orange Juice (1,050 kg/m³)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim16-depth-slider">Depth h (m): <span id="sim16-depth-label">5.0 m</span></label>
+              <input type="range" id="sim16-depth-slider" min="0.1" max="15" step="0.01" value="5" oninput="syncSim16DepthFromSlider(this.value)">
+            </div>
+            <div class="field-group" style="max-width:130px;">
+              <label class="field-label" for="sim16-depth-num">Exact Depth (m)</label>
+              <input type="number" id="sim16-depth-num" class="field-input" min="0.1" max="15" step="0.01" value="5" oninput="syncSim16DepthFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="sim16-fbottom">Upward Force on Bottom F<sub>bottom</sub> (N)</label>
+              <input type="range" id="sim16-fbottom" min="0" max="20" step="1" value="5" oninput="updateSim16()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim16-ftop">Downward Force on Top F<sub>top</sub> (N)</label>
+              <input type="range" id="sim16-ftop" min="0" max="20" step="1" value="2" oninput="updateSim16()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim16-weight">Object Weight W (N)</label>
+              <input type="range" id="sim16-weight" min="1" max="15" step="1" value="3" oninput="updateSim16()">
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="diagram-stage">
+              <svg id="sim16-svg" viewBox="0 0 420 290" role="img" aria-label="Interactive liquid pressure and buoyant force tank diagram">
+                <rect x="20" y="20" width="380" height="250" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <rect id="sim16-water-fill" x="22" y="54" width="376" height="214" fill="var(--secondary-soft)"/>
+                <line x1="22" y1="54" x2="398" y2="54" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="32" y="45" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--secondary)">SURFACE (h = 0 m)</text>
+
+                <!-- Depth ruler -->
+                <line x1="56" y1="54" x2="56" y2="155" id="sim16-depth-line" stroke="var(--tertiary)" stroke-width="2"/>
+                <circle cx="56" cy="155" r="4" id="sim16-depth-dot" fill="var(--tertiary)"/>
+                <text x="64" y="110" id="sim16-depth-svg-txt" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--tertiary)">h = 5.00 m</text>
+
+                <!-- Immersed Object -->
+                <g id="sim16-object-group" transform="translate(210, 145)">
+                  <rect x="-42" y="-26" width="84" height="52" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="0" y="4" text-anchor="middle" font-family="Times New Roman, serif" font-size="13" font-weight="700" fill="var(--on-surface)">Object</text>
+
+                  <!-- All-direction pressure arrows -->
+                  <line x1="-66" y1="0" x2="-46" y2="0" stroke="var(--secondary)" stroke-width="2"/>
+                  <polygon points="-44,0 -52,-4 -52,4" fill="var(--secondary)"/>
+                  <line x1="66" y1="0" x2="46" y2="0" stroke="var(--secondary)" stroke-width="2"/>
+                  <polygon points="44,0 52,-4 52,4" fill="var(--secondary)"/>
+
+                  <!-- Top force downward -->
+                  <line x1="0" y1="-56" x2="0" y2="-30" stroke="var(--data-4)" stroke-width="2.5"/>
+                  <polygon points="0,-27 -5,-35 5,-35" fill="var(--data-4)"/>
+                  <text id="sim16-svg-ftop" x="10" y="-44" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--data-4)">F_top = 2 N</text>
+
+                  <!-- Bottom force upward -->
+                  <line x1="0" y1="66" x2="0" y2="30" stroke="var(--positive)" stroke-width="3"/>
+                  <polygon points="0,27 -5,36 5,36" fill="var(--positive)"/>
+                  <text id="sim16-svg-fbot" x="10" y="56" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--positive)">F_bot = 5 N</text>
+                </g>
+
+                <!-- State Badge -->
+                <rect x="242" y="26" width="146" height="22" rx="3" fill="var(--primary)"/>
+                <text id="sim16-svg-state" x="315" y="41" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary)">NEUTRAL: FB = W</text>
+              </svg>
+              <span class="diagram-caption" id="sim16-formula-trace">P = 1,000 × 9.8 × 5.00 = 49,000 Pa (49.00 kPa) · F_B = 5 − 2 = 3 N upward</span>
+            </div>
+
+            <div class="chart-box">
+              <canvas id="pressureDepthChart" aria-label="Line chart comparing liquid pressure versus depth across freshwater, seawater, and orange juice"></canvas>
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <span class="rt-label">Liquid Pressure (P)</span>
+              <span class="rt-val" id="sim16-out-pa">49,000 Pa</span>
+            </div>
+            <div class="readout-tile">
+              <span class="rt-label">Pressure in kPa</span>
+              <span class="rt-val" id="sim16-out-kpa">49.00 kPa</span>
+            </div>
+            <div class="readout-tile">
+              <span class="rt-label">Buoyant Force (F<sub>B</sub>)</span>
+              <span class="rt-val" id="sim16-out-fb">3 N Upward</span>
+            </div>
+            <div class="readout-tile">
+              <span class="rt-label">Motion Outcome</span>
+              <span class="rt-val" id="sim16-out-state" style="font-size:1.15rem;">Neutral (F<sub>B</sub> = W)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LESSON 17 -->
+      <section id="lesson-17">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Lesson 17 · MO4-L17</span>
+            <span class="dossier-meta">Pages 172–176 · Fulcrum, Rotation &amp; Principle of Moments</span>
+          </div>
+          <button type="button" class="btn btn-complete" data-complete-btn="lesson-17" onclick="toggleLessonDone('lesson-17')">Mark Lesson 17 Complete</button>
+        </div>
+
+        <h2 class="lesson-title">Turning Effect Around a Fulcrum: Moment of Force &amp; Lever Balance</h2>
+        <p class="standfirst">A moment (<em>M</em> = <em>F</em> &middot; <em>l</em>) measures how strongly a force turns an object around a fixed pivot—and converting centimeters to meters prevents the number-one state-exam error.</p>
+
+        <!-- Guiding RQs -->
+        <div class="rq-grid">
+          <article class="rq-card">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Research Question 17.1</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleRQ('rq-17-1', this)">Discover Answer</button>
+            </div>
+            <p class="rq-question">Why is it much easier to turn a stiff bolt using a long wrench than a short wrench, and why must distance <em>l</em> always be converted to meters?</p>
+            <div class="rq-answer" id="rq-17-1">
+              <strong>Discovery:</strong> Because <em>M</em> = <em>F</em> &middot; <em>l</em>, doubling the distance <em>l</em> from the fulcrum (<span class="thai-term">จุดหมุน</span>) doubles the turning moment for the same force. In SI units, Moment is Newton-meters (Nm), so 50 cm must be divided by 100 to become 0.5 m (30 &times; 0.5 = 15 Nm, not 1,500 Nm).
+            </div>
+          </article>
+
+          <article class="rq-card">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Research Question 17.2</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleRQ('rq-17-2', this)">Discover Answer</button>
+            </div>
+            <p class="rq-question">When several forces pull at different distances along a beam, how can we determine whether the beam stays balanced or rotates?</p>
+            <div class="rq-answer" id="rq-17-2">
+              <strong>Discovery:</strong> Sum all clockwise moments (&Sigma;<em>M</em><sub>CW</sub>) and all counter-clockwise moments (&Sigma;<em>M</em><sub>CCW</sub>) separately from the fulcrum. If &Sigma;<em>M</em><sub>CW</sub> = &Sigma;<em>M</em><sub>CCW</sub>, the beam is balanced. Otherwise, it rotates toward the larger total moment.
+            </div>
+          </article>
+        </div>
+
+        <h3 class="sub-heading">1. Core Rotational Definitions &amp; 4-Step Exam Protocol (pp. 172–174)</h3>
+        <div class="three-col-grid">
+          <div class="concept-box accent-slate">
+            <strong>Fulcrum / Pivot</strong> <span class="thai-term">จุดหมุน</span>
+            <p style="font-size:0.95rem; margin:0.35rem 0 0;">Fixed point that stays stationary while an object turns (e.g., scissors screw, seesaw center).</p>
+          </div>
+          <div class="concept-box accent-gold">
+            <strong>Rotational Motion</strong> <span class="thai-term">การเคลื่อนที่แบบหมุน</span>
+            <p style="font-size:0.95rem; margin:0.35rem 0 0;">Spinning around an axis (wheel, fan, seesaw) caused by an unbalanced moment.</p>
+          </div>
+          <div class="concept-box accent-pine">
+            <strong>Moment Formula</strong> <span class="thai-term">โมเมนต์ของแรง</span>
+            <div class="formula-pill">M = F &middot; l</div>
+            <p style="font-size:0.95rem; margin:0;"><em>F</em> in Newtons (N), <em>l</em> in meters (m) measured all the way to the fulcrum. Unit: Nm.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">Step 01</div>
+            <strong>Locate Fulcrum</strong>
+            <p style="font-size:0.93rem; margin:0.25rem 0 0;">Find the fixed pivot and trace whether each force turns Clockwise (CW) or Counter-Clockwise (CCW).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 02</div>
+            <strong>Convert cm &rarr; m</strong>
+            <p style="font-size:0.93rem; margin:0.25rem 0 0;">Divide centimeters by 100 first: 50 cm = 0.5 m. Never multiply raw cm!</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 03</div>
+            <strong>Multiply M = F &middot; l</strong>
+            <p style="font-size:0.93rem; margin:0.25rem 0 0;">Textbook example (p. 174): <em>F</em> = 30 N, <em>l</em> = 0.5 m &rarr; <em>M</em> = 30 &times; 0.5 = 15 Nm.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 04</div>
+            <strong>State Direction</strong>
+            <p style="font-size:0.93rem; margin:0.25rem 0 0;">Report both magnitude and turning direction: <strong>15 Nm (Clockwise)</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Simulator 17A: Lever & Moment Balance Beam -->
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Interactive Simulator 17A · Principle of Moments &amp; Lever Balance Workbench</h3>
+            <span class="figure-card-sub">&Sigma;M<sub>CW</sub> = &Sigma;M<sub>CCW</sub> · Auto cm &rarr; m Conversion</span>
+          </div>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="sim17-preset">Load Textbook Worked Problem</label>
+              <select id="sim17-preset" class="field-select" onchange="applySim17Preset(this.value)">
+                <option value="balanced_eq">Balanced Lever (20 N at 50 cm vs 10 N at 100 cm)</option>
+                <option value="p174_single">Textbook p. 174: 30 N at 50 cm (15 Nm CW)</option>
+                <option value="p174_multi">Multi-Force Beam pp. 174–175 (76 Nm CW vs 55 Nm CCW)</option>
+                <option value="p175_unknown">Unknown Force p. 175 (5.0 N @ 0.4 m vs 2.0 N @ 0.1 m + F @ 0.5 m)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col-grid" style="margin-bottom:var(--space-md);">
+            <div class="concept-box accent-slate">
+              <span class="dossier-meta">Left Side (Counter-Clockwise · CCW)</span>
+              <div class="control-row" style="margin-top:0.5rem; margin-bottom:0;">
+                <div class="field-group">
+                  <label class="field-label" for="sim17-fccw">Force F<sub>CCW</sub> (N): <span id="sim17-fccw-val">20 N</span></label>
+                  <input type="range" id="sim17-fccw" min="0" max="60" step="0.5" value="20" oninput="updateSim17()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim17-lccw">Distance l<sub>CCW</sub> (cm): <span id="sim17-lccw-val">50 cm (0.50 m)</span></label>
+                  <input type="range" id="sim17-lccw" min="10" max="200" step="5" value="50" oninput="updateSim17()">
+                </div>
+              </div>
+            </div>
+
+            <div class="concept-box accent-brick">
+              <span class="dossier-meta">Right Side (Clockwise · CW)</span>
+              <div class="control-row" style="margin-top:0.5rem; margin-bottom:0;">
+                <div class="field-group">
+                  <label class="field-label" for="sim17-fcw">Force F<sub>CW</sub> (N): <span id="sim17-fcw-val">10 N</span></label>
+                  <input type="range" id="sim17-fcw" min="0" max="60" step="0.5" value="10" oninput="updateSim17()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim17-lcw">Distance l<sub>CW</sub> (cm): <span id="sim17-lcw-val">100 cm (1.00 m)</span></label>
+                  <input type="range" id="sim17-lcw" min="10" max="200" step="5" value="100" oninput="updateSim17()">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-stage">
+            <svg id="sim17-svg" viewBox="0 0 640 230" role="img" aria-label="Interactive seesaw balance beam showing clockwise and counter-clockwise moments">
+              <!-- Ground -->
+              <line x1="40" y1="200" x2="600" y2="200" stroke="var(--outline-variant)" stroke-width="2"/>
+              <!-- Fulcrum Triangle -->
+              <polygon points="320,136 292,200 348,200" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="320" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">FULCRUM (จุดหมุน)</text>
+
+              <!-- Rotating Beam Group -->
+              <g id="sim17-beam" transform="translate(320, 134) rotate(0)">
+                <rect x="-250" y="-8" width="500" height="16" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                <circle cx="0" cy="0" r="6" fill="var(--primary)"/>
+
+                <!-- CCW Force Arrow & Load -->
+                <g id="sim17-ccw-group" transform="translate(-100, -8)">
+                  <rect x="-22" y="-34" width="44" height="34" rx="3" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text id="sim17-svg-fccw" x="0" y="-13" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary)">20 N</text>
+                  <line x1="0" y1="-58" x2="0" y2="-36" stroke="var(--data-1)" stroke-width="2.5"/>
+                  <polygon points="0,-34 -5,-42 5,-42" fill="var(--data-1)"/>
+                  <text id="sim17-svg-lccw" x="0" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--data-1)">0.50 m</text>
+                </g>
+
+                <!-- CW Force Arrow & Load -->
+                <g id="sim17-cw-group" transform="translate(200, -8)">
+                  <rect x="-22" y="-34" width="44" height="34" rx="3" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text id="sim17-svg-fcw" x="0" y="-13" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary)">10 N</text>
+                  <line x1="0" y1="-58" x2="0" y2="-36" stroke="var(--data-4)" stroke-width="2.5"/>
+                  <polygon points="0,-34 -5,-42 5,-42" fill="var(--data-4)"/>
+                  <text id="sim17-svg-lcw" x="0" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--data-4)">1.00 m</text>
+                </g>
+              </g>
+            </svg>
+            <span class="diagram-caption" id="sim17-preset-note">Interactive Mode: Adjust forces and distances to test equilibrium (&Sigma;M<sub>CW</sub> = &Sigma;M<sub>CCW</sub>).</span>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <span class="rt-label">Counter-Clockwise (M<sub>CCW</sub>)</span>
+              <span class="rt-val" id="sim17-out-mccw">10.00 Nm</span>
+            </div>
+            <div class="readout-tile">
+              <span class="rt-label">Clockwise (M<sub>CW</sub>)</span>
+              <span class="rt-val" id="sim17-out-mcw">10.00 Nm</span>
+            </div>
+            <div class="readout-tile">
+              <span class="rt-label">Net Turning Result</span>
+              <span class="rt-val" id="sim17-out-status" style="font-size:1.15rem;">Balanced (Equilibrium)</span>
+            </div>
+          </div>
+
+          <!-- Textbook Complex Moments Summary Box -->
+          <div class="aside-trap" style="border-color: var(--secondary); margin-bottom:0;">
+            <div class="aside-trap-label" style="color: var(--secondary);">Textbook Worked Proofs (pp. 174–175)</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>Multi-Force Beam (pp. 174–175):</strong> Distances from fulcrum are <em>l</em><sub>1</sub> = 16 m, <em>l</em><sub>2</sub> = 11 m, <em>l</em><sub>3</sub> = 6 m. Totals: <em>M</em><sub>CW</sub> = (4 &times; 16) + (2 &times; 6) = 76 Nm vs. <em>M</em><sub>CCW</sub> = 5 &times; 11 = 55 Nm &rarr; turns <strong>Clockwise</strong>.</li>
+              <li><strong>Finding Unknown Force <em>F</em> (p. 175):</strong> Balanced ruler with 5.0 N at 0.4 m (CCW = 2.0 Nm), 2.0 N at 0.1 m (CW = 0.2 Nm), and unknown <em>F</em> at 0.5 m (CW): 0.5<em>F</em> + 0.2 = 2.0 &rarr; 0.5<em>F</em> = 1.8 &rarr; <strong><em>F</em> = 3.6 N</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: LESSONS 18 & 19 -->
+      <section id="lesson-18-19">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Lessons 18–19 · MO4-L18/19</span>
+            <span class="dossier-meta">Pages 177–181 · Magnetic Fields, Domains &amp; Earth’s Core</span>
+          </div>
+          <button type="button" class="btn btn-complete" data-complete-btn="lesson-18-19" onclick="toggleLessonDone('lesson-18-19')">Mark Lessons 18–19 Complete</button>
+        </div>
+
+        <h2 class="lesson-title">Invisible Fields &amp; Atomic Alignment: Magnets, Domains &amp; Earth’s Core</h2>
+        <p class="standfirst">Not every magnetic material is a magnet—the difference lies in whether microscopic atomic magnetic domains point randomly or align in one shared direction.</p>
+
+        <!-- Guiding RQs -->
+        <div class="rq-grid">
+          <article class="rq-card">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Research Question 18.1</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleRQ('rq-18-1', this)">Discover Answer</button>
+            </div>
+            <p class="rq-question">If both a bar magnet and an ordinary iron nail stick to a magnet, how can you test which one is a true magnet?</p>
+            <div class="rq-answer" id="rq-18-1">
+              <strong>Discovery:</strong> Use the <strong>Repulsion Test</strong>. An unmagnetized iron nail (<span class="thai-term">สารแม่เหล็ก</span>) only ever attracts to either pole because its domains temporarily line up toward the magnet. Only a true magnet (<span class="thai-term">แม่เหล็ก</span>) can <strong>repel</strong> (<span class="thai-term">ผลัก</span>) a like pole (N–N or S–S).
+            </div>
+          </article>
+
+          <article class="rq-card">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Research Question 19.1</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleRQ('rq-19-1', this)">Discover Answer</button>
+            </div>
+            <p class="rq-question">Why does pure iron lose its net magnetism when its domains scramble, and what generates Earth’s giant magnetic field?</p>
+            <div class="rq-answer" id="rq-19-1">
+              <strong>Discovery:</strong> Inside unmagnetized iron, magnetic domains (<span class="thai-term">โดเมนแม่เหล็ก</span>) point in random directions so their atomic fields cancel out. On a planetary scale, flowing <strong>molten iron and nickel</strong> inside Earth’s outer core generate Earth’s giant magnetic field.
+            </div>
+          </article>
+        </div>
+
+        <h3 class="sub-heading">1. Magnets, Field Lines &amp; Iron Filings (pp. 177–178)</h3>
+        <div class="two-col-grid">
+          <div class="concept-box accent-slate">
+            <strong>Magnetic Force</strong> <span class="thai-term">แรงแม่เหล็ก</span>
+            <p style="font-size:0.95rem; margin:0.35rem 0 0;">A non-contact push or pull exerted by an invisible magnetic field on a magnetic material or electric current—without touching.</p>
+          </div>
+          <div class="concept-box accent-gold">
+            <strong>Two Poles &amp; Field Lines</strong> <span class="thai-term">ขั้วแม่เหล็ก</span>
+            <p style="font-size:0.95rem; margin:0.35rem 0 0;">Every magnet has a North (N) and South (S) pole where field lines pack closest and force is strongest. Lines run <strong>away from N</strong> and <strong>toward S</strong> (revealed by sprinkling iron filings).</p>
+          </div>
+        </div>
+
+        <!-- Table 18.1: State-Exam Differentiator -->
+        <h3 class="sub-heading">2. Magnet vs. Magnetic Material vs. Non-Magnetic Material (pp. 179–180)</h3>
+        <div class="table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Thai Term</th>
+                <th>Domain Structure</th>
+                <th>Examples (pp. 179–180)</th>
+                <th>Behavior Near a Magnet</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Magnet</strong></td>
+                <td><span class="thai-term">แม่เหล็ก</span></td>
+                <td>Domains aligned same way</td>
+                <td>Bar magnet, lodestone</td>
+                <td>Attracts iron; <strong>repels like pole</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Magnetic Material</strong></td>
+                <td><span class="thai-term">สารแม่เหล็ก</span></td>
+                <td>Domains exist, but random</td>
+                <td>Unmagnetized iron, steel</td>
+                <td>Always attracted; <strong>never repels</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Non-Magnetic Material</strong></td>
+                <td><span class="thai-term">สารไม่ใช่แม่เหล็ก</span></td>
+                <td>No magnetic domains</td>
+                <td>Aluminum, plastic</td>
+                <td>No attraction or repulsion</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Simulator 18A: Pole Interaction & Domain Chamber -->
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Interactive Simulator 18A · Magnetic Pole Tester &amp; Atomic Domain Aligner</h3>
+            <span class="figure-card-sub">Field Lines: N &rarr; S · Pole Rule: Like Repels, Opposite Attracts</span>
+          </div>
+
+          <div class="split-grid">
+            <!-- Left: Pole Interaction Lab -->
+            <div>
+              <div class="control-row">
+                <div class="field-group">
+                  <label class="field-label" for="sim18-left-pole">Left Magnet Facing Pole</label>
+                  <select id="sim18-left-pole" class="field-select" onchange="updateSim18Poles()">
+                    <option value="N">North Pole (N) facing right</option>
+                    <option value="S">South Pole (S) facing right</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim18-right-obj">Right Test Object</label>
+                  <select id="sim18-right-obj" class="field-select" onchange="updateSim18Poles()">
+                    <option value="S">Bar Magnet — South Pole (S) facing left</option>
+                    <option value="N">Bar Magnet — North Pole (N) facing left</option>
+                    <option value="IRON">Unmagnetized Iron Nail (Magnetic Material)</option>
+                    <option value="AL">Aluminum Block (Non-Magnetic)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="diagram-stage">
+                <svg id="sim18-pole-svg" viewBox="0 0 420 200" role="img" aria-label="Interactive magnet pole interaction and field line diagram">
+                  <!-- Field lines between magnets -->
+                  <path id="sim18-arc-top" d="M 165 82 Q 210 42 255 82" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="4 3"/>
+                  <path id="sim18-arc-mid" d="M 165 100 L 255 100" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+                  <path id="sim18-arc-bot" d="M 165 118 Q 210 158 255 118" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+                  <!-- Left Bar Magnet -->
+                  <g transform="translate(45, 76)">
+                    <rect x="0" y="0" width="60" height="48" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+                    <rect x="60" y="0" width="60" height="48" fill="var(--data-4)" stroke="var(--outline)" stroke-width="2"/>
+                    <text id="sim18-l-back" x="30" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="var(--on-primary)">S</text>
+                    <text id="sim18-l-front" x="90" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="var(--on-primary)">N</text>
+                  </g>
+
+                  <!-- Right Test Object -->
+                  <g id="sim18-right-group" transform="translate(255, 76)">
+                    <rect id="sim18-r-box1" x="0" y="0" width="60" height="48" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+                    <rect id="sim18-r-box2" x="60" y="0" width="60" height="48" fill="var(--data-4)" stroke="var(--outline)" stroke-width="2"/>
+                    <text id="sim18-r-front" x="30" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="var(--on-primary)">S</text>
+                    <text id="sim18-r-back" x="90" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="var(--on-primary)">N</text>
+                  </g>
+
+                  <!-- Outcome Banner -->
+                  <rect x="90" y="156" width="240" height="28" rx="4" fill="var(--primary)"/>
+                  <text id="sim18-outcome-txt" x="210" y="175" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--on-primary)">ATTRACT (ดูด): N &harr; S</text>
+                </svg>
+                <span class="diagram-caption" id="sim18-pole-caption">Opposite poles attract (ดูด); field lines travel smoothly from N to S.</span>
+              </div>
+            </div>
+
+            <!-- Right: Atomic Domain Aligner + Earth's Core -->
+            <div>
+              <div class="control-row">
+                <div class="field-group">
+                  <label class="field-label" for="sim18-domain-slider">Atomic Domain Alignment: <span id="sim18-domain-label">0% (Random / Non-Magnet)</span></label>
+                  <input type="range" id="sim18-domain-slider" min="0" max="100" step="10" value="0" oninput="updateSim18Domains(this.value)">
+                </div>
+              </div>
+
+              <div class="diagram-stage">
+                <svg id="sim18-domain-svg" viewBox="0 0 380 150" role="img" aria-label="Microscopic view of magnetic domains aligning inside iron"></svg>
+                <span class="diagram-caption" id="sim18-domain-caption">Random domains cancel out: iron is a magnetic material, NOT yet a magnet.</span>
+              </div>
+
+              <div class="aside-trap" style="border-color: var(--data-3); margin-top: var(--space-sm); margin-bottom:0;">
+                <div class="aside-trap-label" style="color: var(--data-3);">Earth’s Giant Magnetic Field (p. 179)</div>
+                <p style="font-size:0.93rem; margin-bottom:0;">Deep inside Earth’s outer core, convection currents of <strong>molten iron and nickel</strong> act as a planetary dynamo, generating the magnetic field that guides compasses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: LESSON 20 -->
+      <section id="lesson-20">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Lesson 20 · MO4-L20</span>
+            <span class="dossier-meta">Pages 182–184 · Soft vs. Hard Alloys, Electromagnets &amp; Generators</span>
+          </div>
+          <button type="button" class="btn btn-complete" data-complete-btn="lesson-20" onclick="toggleLessonDone('lesson-20')">Mark Lesson 20 Complete</button>
+        </div>
+
+        <h2 class="lesson-title">Two Sides of One Phenomenon: Electromagnets &amp; Electric Generators</h2>
+        <p class="standfirst">Electric current creates a controllable magnetic field in a soft-iron electromagnet—while moving a magnet inside a wire coil induces electric current in a generator.</p>
+
+        <!-- Guiding RQs -->
+        <div class="rq-grid">
+          <article class="rq-card">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Research Question 20.1</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleRQ('rq-20-1', this)">Discover Answer</button>
+            </div>
+            <p class="rq-question">Why must an electromagnet use a <em>soft</em> pure iron core instead of a <em>hard</em> iron-nickel-cobalt alloy?</p>
+            <div class="rq-answer" id="rq-20-1">
+              <strong>Discovery:</strong> Pure iron (<span class="thai-term">แม่เหล็กอ่อน</span>) aligns its domains easily when current flows and scrambles them immediately when current is switched OFF—creating a controllable <strong>temporary magnet</strong> (<span class="thai-term">แม่เหล็กชั่วคราว</span>). Hard alloys (<span class="thai-term">แม่เหล็กแข็ง</span>) lock domains permanently in place.
+            </div>
+          </article>
+
+          <article class="rq-card">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Research Question 20.2</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleRQ('rq-20-2', this)">Discover Answer</button>
+            </div>
+            <p class="rq-question">What happens to the electric current in a generator if a strong magnet sits completely motionless inside the wire coil?</p>
+            <div class="rq-answer" id="rq-20-2">
+              <strong>Discovery:</strong> The electric current <strong>drops to zero immediately</strong>. A generator (<span class="thai-term">เครื่องกำเนิดไฟฟ้า</span>) requires continuous <strong>motion</strong> of the magnetic field relative to the coil to push electric charges along the circuit.
+            </div>
+          </article>
+        </div>
+
+        <!-- Soft vs Hard Cards -->
+        <h3 class="sub-heading">1. Soft vs. Hard Magnetic Materials (pp. 182–183)</h3>
+        <div class="two-col-grid">
+          <div class="concept-box accent-slate">
+            <span class="dossier-meta">Temporary Magnet · <span class="thai-term">แม่เหล็กชั่วคราว</span></span>
+            <h4 style="margin:0.25rem 0;">Soft Magnetic <span class="thai-term">แม่เหล็กอ่อน</span></h4>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.95rem;">
+              <li><strong>Material:</strong> Pure iron (<span class="thai-term">เหล็ก</span>)—easy to magnetize, loses magnetism quickly.</li>
+              <li><strong>Domain Behavior:</strong> Domains align inside a field, then scramble once removed.</li>
+              <li><strong>Uses:</strong> Iron nail touching a magnet, electromagnet cores.</li>
+            </ul>
+          </div>
+          <div class="concept-box accent-gold">
+            <span class="dossier-meta">Permanent Magnet · <span class="thai-term">แม่เหล็กถาวร</span></span>
+            <h4 style="margin:0.25rem 0;">Hard Magnetic <span class="thai-term">แม่เหล็กแข็ง</span></h4>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.95rem;">
+              <li><strong>Material:</strong> Alloys of <strong>iron, nickel, and cobalt</strong> (Fe-Ni-Co).</li>
+              <li><strong>Domain Behavior:</strong> Under an extremely strong field, domains align and <strong>lock into place</strong>.</li>
+              <li><strong>Result:</strong> Remains magnetized permanently after leaving the field.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Table 20.1: Electromagnets vs Generators -->
+        <h3 class="sub-heading">2. State-Exam Differentiator: Electromagnets vs. Permanent Magnets vs. Generators</h3>
+        <div class="table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>Input &rarr; Output</th>
+                <th>Magnetism Type</th>
+                <th>Can Switch ON/OFF?</th>
+                <th>Core Rule (pp. 182–184)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Electromagnet</strong> <span class="thai-term">แม่เหล็กไฟฟ้า</span></td>
+                <td>Electricity &rarr; Magnetism</td>
+                <td>Temporary (soft iron)</td>
+                <td><strong>Yes</strong> (cut current)</td>
+                <td>Reverse current &rarr; N/S poles flip</td>
+              </tr>
+              <tr>
+                <td><strong>Permanent Magnet</strong> <span class="thai-term">แม่เหล็กถาวร</span></td>
+                <td>Locked hard alloy</td>
+                <td>Permanent (Fe-Ni-Co)</td>
+                <td><strong>No</strong> (always on)</td>
+                <td>Domains locked in place</td>
+              </tr>
+              <tr>
+                <td><strong>Generator</strong> <span class="thai-term">เครื่องกำเนิดไฟฟ้า</span></td>
+                <td>Motion + Magnet &rarr; Electricity</td>
+                <td>Induced current</td>
+                <td><strong>Stops if still</strong></td>
+                <td>Magnet must move in coil</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Simulator 20A: Electromagnet & Generator Dual Workbench -->
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Interactive Simulator 20A · Electromagnet &amp; Generator Dual Workbench</h3>
+            <span class="figure-card-sub">Memory Hook: Electromagnet = Electric IN | Generator = Motion + Magnet IN</span>
+          </div>
+
+          <div class="two-col-grid">
+            <!-- Left Panel: Electromagnet Controls -->
+            <div class="concept-box accent-slate">
+              <span class="dossier-meta">Part A · Electromagnet (3 Controls, p. 183)</span>
+              <div class="control-row" style="margin-top:0.5rem;">
+                <button type="button" class="btn btn-primary" id="em-power-btn" onclick="toggleEmPower()">Power: ON</button>
+                <button type="button" class="btn btn-secondary" id="em-polarity-btn" onclick="flipEmPolarity()">Reverse Current (+ &rarr; &minus;)</button>
+              </div>
+              <div class="field-group" style="margin-bottom:var(--space-sm);">
+                <label class="field-label" for="em-coils">Wire Coil Turns &amp; Current Strength: <span id="em-coils-label">12 Turns (Medium)</span></label>
+                <input type="range" id="em-coils" min="4" max="24" step="4" value="12" oninput="updateElectromagnet()">
+              </div>
+
+              <div class="diagram-stage">
+                <svg id="em-svg" viewBox="0 0 380 165" role="img" aria-label="Interactive electromagnet with soft iron nail core and switchable polarity">
+                  <!-- Soft iron core -->
+                  <rect x="70" y="64" width="240" height="32" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="190" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">Soft Iron Core (แม่เหล็กอ่อน)</text>
+                  <!-- Coil loops -->
+                  <g id="em-coil-loops"></g>
+                  <!-- Poles -->
+                  <rect id="em-pole-l-bg" x="28" y="64" width="36" height="32" rx="3" fill="var(--data-4)"/>
+                  <text id="em-pole-l-txt" x="46" y="85" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="var(--on-primary)">N</text>
+                  <rect id="em-pole-r-bg" x="316" y="64" width="36" height="32" rx="3" fill="var(--secondary)"/>
+                  <text id="em-pole-r-txt" x="334" y="85" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="var(--on-primary)">S</text>
+                  <!-- Status bar -->
+                  <text id="em-svg-status" x="190" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">CURRENT ON · DOMAINS ALIGNED · 12 TURNS</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Right Panel: Generator Motion Simulator -->
+            <div class="concept-box accent-pine">
+              <span class="dossier-meta">Part B · Electric Generator (Motion Rule, p. 183)</span>
+              <div class="control-row" style="margin-top:0.5rem;">
+                <button type="button" class="btn btn-primary" id="gen-osc-btn" onclick="toggleGeneratorOsc()">Start Oscillating Magnet</button>
+                <button type="button" class="btn btn-secondary" onclick="stopGeneratorNow()">Stop Magnet (Motion = 0)</button>
+              </div>
+              <div class="field-group" style="margin-bottom:var(--space-sm);">
+                <label class="field-label" for="gen-pos-slider">Drag Magnet Position Inside Coil: <span id="gen-pos-label">Center (Stopped &rarr; 0 mA)</span></label>
+                <input type="range" id="gen-pos-slider" min="-100" max="100" step="2" value="0" oninput="manualMoveGenerator(this.value)">
+              </div>
+
+              <div class="diagram-stage">
+                <svg id="gen-svg" viewBox="0 0 380 165" role="img" aria-label="Interactive electric generator showing magnet moving inside a wire coil and galvanometer current">
+                  <!-- Coil housing -->
+                  <rect x="135" y="48" width="110" height="60" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <line x1="155" y1="48" x2="155" y2="108" stroke="var(--tertiary)" stroke-width="3"/>
+                  <line x1="175" y1="48" x2="175" y2="108" stroke="var(--tertiary)" stroke-width="3"/>
+                  <line x1="195" y1="48" x2="195" y2="108" stroke="var(--tertiary)" stroke-width="3"/>
+                  <line x1="215" y1="48" x2="215" y2="108" stroke="var(--tertiary)" stroke-width="3"/>
+                  <line x1="230" y1="48" x2="230" y2="108" stroke="var(--tertiary)" stroke-width="3"/>
+                  <!-- Moving Magnet -->
+                  <g id="gen-magnet" transform="translate(150, 64)">
+                    <rect x="0" y="0" width="40" height="28" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5"/>
+                    <rect x="40" y="0" width="40" height="28" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+                    <text x="20" y="19" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="var(--on-primary)">N</text>
+                    <text x="60" y="19" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="var(--on-primary)">S</text>
+                  </g>
+                  <!-- Galvanometer readout -->
+                  <rect x="115" y="122" width="150" height="30" rx="4" fill="var(--primary)"/>
+                  <text id="gen-current-txt" x="190" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--primary-container)">CURRENT: 0.0 mA (STILL)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: EXAM MASTERY CENTER -->
+      <section id="exam-mastery">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">State-Exam Mastery</span>
+            <span class="dossier-meta">Mechanics Traps · Formula Sheet · Ask &rarr; Reveal Quiz</span>
+          </div>
+          <button type="button" class="btn btn-complete" data-complete-btn="exam-mastery" onclick="toggleLessonDone('exam-mastery')">Mark Exam Review Complete</button>
+        </div>
+
+        <h2 class="lesson-title">State-Exam Differentiators, Essential Equations &amp; Practice</h2>
+        <p class="standfirst">Avoid the most frequent Grade 8 bilingual science errors by checking SI units, direction rules, and domain alignment before locking in your answer.</p>
+
+        <!-- Side-by-side Mechanics Traps (L16-L17) -->
+        <h3 class="sub-heading">1. Mechanics Traps: Don’t Confuse These Pairs (L16–L17)</h3>
+        <div class="two-col-grid">
+          <div class="concept-box accent-slate">
+            <span class="dossier-meta">Fluid Mechanics Traps (L16)</span>
+            <ul style="margin:0.5rem 0 0; padding-left:1.2rem; font-size:0.96rem;">
+              <li><strong>Pressure (Pa) vs. Buoyant Force (N):</strong> Pressure acts in ALL directions (<em>P</em> = &rho;<em>gh</em>); Buoyant force acts ONLY upward (<em>F</em><sub>B</sub> = <em>F</em><sub>bottom</sub> &minus; <em>F</em><sub>top</sub>).</li>
+              <li><strong>Floating vs. Neutral Buoyancy:</strong> Floating rests at the surface (<em>F</em><sub>B</sub> &ge; <em>W</em>); Neutral buoyancy hovers underwater (<em>F</em><sub>B</sub> = <em>W</em>, submarine).</li>
+              <li><strong>Barometer vs. Manometer:</strong> Barometer reads atmospheric air pressure; Manometer compares liquid pressure against atmosphere.</li>
+            </ul>
+          </div>
+          <div class="concept-box accent-brick">
+            <span class="dossier-meta">Rotational Mechanics Traps (L17)</span>
+            <ul style="margin:0.5rem 0 0; padding-left:1.2rem; font-size:0.96rem;">
+              <li><strong>Force (N) vs. Moment (Nm):</strong> Force pushes/pulls in a straight line; Moment is the turning effect (<em>M</em> = <em>F</em> &middot; <em>l</em>) around a pivot.</li>
+              <li><strong>Segment vs. Lever Arm (<em>l</em>):</strong> Always measure <em>l</em> from the force all the way to the <strong>fulcrum</strong>, converted to <strong>meters</strong>.</li>
+              <li><strong>Balanced vs. Unbalanced:</strong> Balanced means &Sigma;<em>M</em><sub>CW</sub> = &Sigma;<em>M</em><sub>CCW</sub> (no rotation); unequal moments rotate toward the larger side.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Four Essential Equations Formula Sheet -->
+        <h3 class="sub-heading">2. Four Essential Equations &amp; SI Unit Checklist</h3>
+        <div class="formula-grid">
+          <div class="formula-tile">
+            <span class="dossier-meta">Liquid Pressure (p. 168)</span>
+            <div class="eq-main">P = &rho;gh</div>
+            <span class="inline-status" style="color:var(--on-surface-variant);">Pa = kg/m³ &middot; m/s² &middot; m</span>
+          </div>
+          <div class="formula-tile">
+            <span class="dossier-meta">Buoyant Force (p. 169)</span>
+            <div class="eq-main">F<sub>B</sub> = F<sub>b</sub> &minus; F<sub>t</sub></div>
+            <span class="inline-status" style="color:var(--on-surface-variant);">Bottom &minus; Top (N upward)</span>
+          </div>
+          <div class="formula-tile">
+            <span class="dossier-meta">Moment of Force (p. 173)</span>
+            <div class="eq-main">M = F &middot; l</div>
+            <span class="inline-status" style="color:var(--on-surface-variant);">Nm = N &times; m (cm &rarr; m)</span>
+          </div>
+          <div class="formula-tile">
+            <span class="dossier-meta">Principle of Moments (p. 174)</span>
+            <div class="eq-main">&Sigma;M<sub>CW</sub> = &Sigma;M<sub>CCW</sub></div>
+            <span class="inline-status" style="color:var(--on-surface-variant);">Rotational equilibrium</span>
+          </div>
+        </div>
+        <div class="aside-trap" style="border-color: var(--tertiary);">
+          <div class="aside-trap-label" style="color: var(--tertiary);">Exam Checklist</div>
+          <p style="margin-bottom:0;">1 Pa = 1 N/m² &middot; 1 kPa = 1,000 Pa &middot; Always convert cm &rarr; m (&divide; 100) &middot; Always state <strong>Clockwise (CW)</strong> or <strong>Counter-Clockwise (CCW)</strong> direction.</p>
+        </div>
+
+        <!-- Ask -> Reveal Quiz -->
+        <h3 class="sub-heading">3. State-Exam Practice: Beat These 4 Exam Traps (Ask &rarr; Reveal)</h3>
+        <p>Select your answer first to test your reasoning against the state-exam traps, then inspect the verified textbook explanation.</p>
+        <div class="inline-status" id="quiz-score-banner" style="font-size:0.9rem; margin-bottom:var(--space-sm);">Quiz Score: 0 / 4 Verified</div>
+
+        <div class="quiz-grid" id="quiz-grid">
+          <!-- Question 1 -->
+          <article class="quiz-card" data-qid="q1">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Trap 01 · L16 Pressure</span>
+              <span class="dossier-meta" id="q1-status">Unanswered</span>
+            </div>
+            <p class="rq-question">A diver descends 5 m in fresh water (&rho; = 1,000 kg/m³, <em>g</em> = 9.8 m/s²). What is the liquid pressure in kPa?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 0, false, this)">A. 49,000 kPa</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 1, true, this)">B. 49 kPa (49,000 Pa)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 2, false, this)">C. 5,000 kPa</button>
+            </div>
+            <div class="quiz-reveal-box" id="q1-reveal">
+              <strong>Verified Answer (p. 168): 49,000 Pa = 49 kPa.</strong><br>
+              <em>P</em> = &rho;<em>gh</em> = 1,000 &times; 9.8 &times; 5 = 49,000 Pa. Divide by 1,000 to report <strong>49 kPa</strong>.
+            </div>
+          </article>
+
+          <!-- Question 2 -->
+          <article class="quiz-card" data-qid="q2">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Trap 02 · L17 Unit Trap</span>
+              <span class="dossier-meta" id="q2-status">Unanswered</span>
+            </div>
+            <p class="rq-question">A 30 N force acts 50 cm from a fulcrum to turn a wrench clockwise. Find the moment of force in Nm.</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 0, false, this)">A. 1,500 Nm Clockwise</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 1, true, this)">B. 15 Nm Clockwise</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 2, false, this)">C. 60 Nm Counter-Clockwise</button>
+            </div>
+            <div class="quiz-reveal-box" id="q2-reveal">
+              <strong>Verified Answer (p. 174): 15 Nm Clockwise.</strong><br>
+              Convert 50 cm &rarr; 0.5 m first! Then <em>M</em> = 30 N &times; 0.5 m = 15 Nm (avoiding the 1,500 Nm trap).
+            </div>
+          </article>
+
+          <!-- Question 3 -->
+          <article class="quiz-card" data-qid="q3">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Trap 03 · L18–19 Domains</span>
+              <span class="dossier-meta" id="q3-status">Unanswered</span>
+            </div>
+            <p class="rq-question">An iron nail is strongly attracted to a bar magnet, yet its atomic domains point randomly. What is the nail?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 0, false, this)">A. A permanent magnet</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 1, true, this)">B. A magnetic material only (not a magnet)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 2, false, this)">C. A non-magnetic material</button>
+            </div>
+            <div class="quiz-reveal-box" id="q3-reveal">
+              <strong>Verified Answer (p. 180): Magnetic Material Only.</strong><br>
+              It contains domains (so magnets attract it), but random alignment means their fields cancel—it is <strong>not yet a magnet</strong> and cannot repel.
+            </div>
+          </article>
+
+          <!-- Question 4 -->
+          <article class="quiz-card" data-qid="q4">
+            <div class="rq-badge-row">
+              <span class="rq-tag">Trap 04 · L20 Generator</span>
+              <span class="dossier-meta" id="q4-status">Unanswered</span>
+            </div>
+            <p class="rq-question">A strong bar magnet sits completely still inside a wire coil connected to a circuit. What happens to the electric current?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 0, false, this)">A. Current stays constant and strong</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 1, true, this)">B. Current drops to zero immediately</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 2, false, this)">C. Poles reverse without moving</button>
+            </div>
+            <div class="quiz-reveal-box" id="q4-reveal">
+              <strong>Verified Answer (p. 183): Current Drops to Zero.</strong><br>
+              A generator requires a <strong>moving</strong> magnetic field across the coil; the moment motion stops, induced electric current stops.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span><strong>Source Grounding:</strong> Grade 8 Bilingual Science (SMBP 2.4 · Module 4: Forces, Moments &amp; Magnetism, Lessons 16–20, pp. 166–184).</span>
+        <span>Built for bilingual inquiry &amp; state-exam mastery.</span>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Global state persisted via notebookAppApi
+    const appState = {
+      completedSections: [],
+      quizAnswers: {},
+      revealedRQs: []
+    };
+
+    const ALL_SECTIONS = ['unit-roadmap', 'lesson-16', 'lesson-17', 'lesson-18-19', 'lesson-20', 'exam-mastery'];
+    const ALL_RQS = ['rq-16-1', 'rq-16-2', 'rq-17-1', 'rq-17-2', 'rq-18-1', 'rq-19-1', 'rq-20-1', 'rq-20-2'];
+
+    let pressureChartInstance = null;
+    let emPowerOn = true;
+    let emPolarNormal = true; // true: N left, S right
+    let genOscInterval = null;
+    let genPhase = 0;
+    let genLastPos = 0;
+    let genStopTimeout = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function setStatusText(msg) {
+      const el = document.getElementById('save-status');
+      if (el) el.textContent = msg;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            completedSections: appState.completedSections,
+            quizAnswers: appState.quizAnswers,
+            revealedRQs: appState.revealedRQs
+          });
+          setStatusText(`Progress saved`);
+        } catch (err) {
+          setStatusText(`Local view active`);
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const total = ALL_SECTIONS.length;
+      const doneCount = appState.completedSections.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const tocText = document.getElementById('toc-progress-text');
+      if (tocText) tocText.textContent = `${doneCount} / ${total} Done`;
+
+      const mobText = document.getElementById('mobile-progress-text');
+      if (mobText) mobText.textContent = `${doneCount} / ${total} Completed`;
+
+      const fill = document.getElementById('toc-progress-fill');
+      if (fill) fill.style.width = `${pct}%`;
+
+      ALL_SECTIONS.forEach(function (secId) {
+        const isDone = appState.completedSections.indexOf(secId) !== -1;
+        const link = document.querySelector(`.toc-link[data-sec="${secId}"]`);
+        if (link) {
+          if (isDone) link.classList.add('done');
+          else link.classList.remove('done');
+        }
+        const btn = document.querySelector(`[data-complete-btn="${secId}"]`);
+        if (btn) {
+          if (isDone) {
+            btn.classList.add('completed');
+            btn.textContent = `Completed`;
+          } else {
+            btn.classList.remove('completed');
+            btn.textContent = secId === 'unit-roadmap' ? `Mark Intro Reviewed` : `Mark Section Complete`;
+          }
+        }
+      });
+
+      updateQuizScoreBanner();
+    }
+
+    function toggleLessonDone(secId) {
+      const idx = appState.completedSections.indexOf(secId);
+      if (idx === -1) {
+        appState.completedSections.push(secId);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function jumpToSection(secId) {
+      const target = document.getElementById(secId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleRQ(rqId, btn) {
+      const box = document.getElementById(rqId);
+      if (!box) return;
+      const isOpen = box.classList.toggle('open');
+      if (btn) btn.textContent = isOpen ? `Hide Answer` : `Discover Answer`;
+
+      const idx = appState.revealedRQs.indexOf(rqId);
+      if (isOpen && idx === -1) {
+        appState.revealedRQs.push(rqId);
+      } else if (!isOpen && idx !== -1) {
+        appState.revealedRQs.splice(idx, 1);
+      }
+      persistState();
+    }
+
+    function toggleAllRQs() {
+      const anyClosed = ALL_RQS.some(function (id) {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('open');
+      });
+      ALL_RQS.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const card = el.closest('.rq-card');
+        const btn = card ? card.querySelector('button') : null;
+        if (anyClosed) {
+          el.classList.add('open');
+          if (btn) btn.textContent = `Hide Answer`;
+          if (appState.revealedRQs.indexOf(id) === -1) appState.revealedRQs.push(id);
+        } else {
+          el.classList.remove('open');
+          if (btn) btn.textContent = `Discover Answer`;
+        }
+      });
+      if (!anyClosed) appState.revealedRQs = [];
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Progress`;
+
+      appState.completedSections = [];
+      appState.quizAnswers = {};
+      appState.revealedRQs = [];
+
+      // Reset UI elements
+      ALL_RQS.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+        const card = el ? el.closest('.rq-card') : null;
+        const b = card ? card.querySelector('button') : null;
+        if (b) b.textContent = `Discover Answer`;
+      });
+
+      ['q1', 'q2', 'q3', 'q4'].forEach(function (qid) {
+        const card = document.querySelector(`.quiz-card[data-qid="${qid}"]`);
+        if (card) {
+          card.querySelectorAll('.quiz-opt-btn').forEach(function (b) {
+            b.classList.remove('selected-correct', 'selected-wrong');
+          });
+        }
+        const rev = document.getElementById(`${qid}-reveal`);
+        if (rev) rev.classList.remove('visible');
+        const st = document.getElementById(`${qid}-status`);
+        if (st) st.textContent = `Unanswered`;
+      });
+
+      updateProgressUI();
+      persistState();
+      setStatusText(`Progress cleared`);
+    }
+
+    // --- SIMULATOR 16A: LIQUID PRESSURE & BUOYANCY ---
+    function syncSim16DepthFromSlider(val) {
+      const num = document.getElementById('sim16-depth-num');
+      if (num) num.value = val;
+      updateSim16();
+    }
+
+    function syncSim16DepthFromNumber(val) {
+      const slider = document.getElementById('sim16-depth-slider');
+      const clamped = Math.max(0.1, Math.min(15, parseFloat(val) || 0.1));
+      if (slider) slider.value = clamped;
+      updateSim16();
+    }
+
+    function applySim16Preset(preset) {
+      const liq = document.getElementById('sim16-liquid');
+      const dSlider = document.getElementById('sim16-depth-slider');
+      const dNum = document.getElementById('sim16-depth-num');
+      const fBot = document.getElementById('sim16-fbottom');
+      const fTop = document.getElementById('sim16-ftop');
+      const wEl = document.getElementById('sim16-weight');
+
+      if (!liq || !dSlider || !dNum || !fBot || !fTop || !wEl) return;
+
+      if (preset === 'diver') {
+        liq.value = '1000'; dSlider.value = '5'; dNum.value = '5';
+        fBot.value = '5'; fTop.value = '2'; wEl.value = '3';
+      } else if (preset === 'juice') {
+        liq.value = '1050'; dSlider.value = '0.31'; dNum.value = '0.31';
+        fBot.value = '5'; fTop.value = '2'; wEl.value = '3';
+      } else if (preset === 'fb1') {
+        liq.value = '1000'; dSlider.value = '2'; dNum.value = '2';
+        fBot.value = '5'; fTop.value = '2'; wEl.value = '3';
+      } else if (preset === 'fb2') {
+        liq.value = '1025'; dSlider.value = '6'; dNum.value = '6';
+        fBot.value = '15'; fTop.value = '6'; wEl.value = '6';
+      } else if (preset === 'fb3') {
+        liq.value = '1000'; dSlider.value = '4'; dNum.value = '4';
+        fBot.value = '5'; fTop.value = '5'; wEl.value = '4';
+      }
+      updateSim16();
+    }
+
+    function updateSim16() {
+      const liq = document.getElementById('sim16-liquid');
+      const dSlider = document.getElementById('sim16-depth-slider');
+      const fBotEl = document.getElementById('sim16-fbottom');
+      const fTopEl = document.getElementById('sim16-ftop');
+      const wEl = document.getElementById('sim16-weight');
+      if (!liq || !dSlider || !fBotEl || !fTopEl || !wEl) return;
+
+      const rho = parseFloat(liq.value);
+      const h = parseFloat(dSlider.value);
+      const g = 9.8;
+      const P = rho * g * h;
+      const kPa = P / 1000;
+
+      const fBot = parseFloat(fBotEl.value);
+      const fTop = parseFloat(fTopEl.value);
+      const W = parseFloat(wEl.value);
+      const fb = fBot - fTop;
+
+      const dLbl = document.getElementById('sim16-depth-label');
+      if (dLbl) dLbl.textContent = `${h.toFixed(2)} m`;
+
+      const outPa = document.getElementById('sim16-out-pa');
+      if (outPa) outPa.textContent = `${Math.round(P).toLocaleString()} Pa`;
+
+      const outKpa = document.getElementById('sim16-out-kpa');
+      if (outKpa) outKpa.textContent = `${kPa.toFixed(2)} kPa`;
+
+      const outFb = document.getElementById('sim16-out-fb');
+      if (outFb) outFb.textContent = fb > 0 ? `${fb} N Upward` : (fb === 0 ? `0 N (None)` : `${fb} N`);
+
+      let stateShort = `SINKING: W > FB`;
+      let stateLong = `Sinking (W > F_B)`;
+      let objY = 215;
+
+      if (fb > W) {
+        stateShort = `FLOATING: FB >= W`;
+        stateLong = `Floating (F_B ≥ W)`;
+        objY = 78;
+      } else if (fb === W && fb > 0) {
+        stateShort = `NEUTRAL: FB = W`;
+        stateLong = `Neutral (F_B = W)`;
+        objY = 148;
+      }
+
+      const outState = document.getElementById('sim16-out-state');
+      if (outState) outState.textContent = stateLong;
+
+      const svgState = document.getElementById('sim16-svg-state');
+      if (svgState) svgState.textContent = stateShort;
+
+      const svgFtop = document.getElementById('sim16-svg-ftop');
+      if (svgFtop) svgFtop.textContent = `F_top = ${fTop} N`;
+
+      const svgFbot = document.getElementById('sim16-svg-fbot');
+      if (svgFbot) svgFbot.textContent = `F_bot = ${fBot} N`;
+
+      const objGroup = document.getElementById('sim16-object-group');
+      if (objGroup) objGroup.setAttribute('transform', `translate(210, ${objY})`);
+
+      // Depth marker visual
+      const markerY = Math.min(245, 54 + (h / 15) * 190);
+      const dLine = document.getElementById('sim16-depth-line');
+      if (dLine) dLine.setAttribute('y2', String(markerY));
+      const dDot = document.getElementById('sim16-depth-dot');
+      if (dDot) dDot.setAttribute('cy', String(markerY));
+      const dTxt = document.getElementById('sim16-depth-svg-txt');
+      if (dTxt) {
+        dTxt.setAttribute('y', String(Math.max(72, (54 + markerY) / 2)));
+        dTxt.textContent = `h = ${h.toFixed(2)} m`;
+      }
+
+      const trace = document.getElementById('sim16-formula-trace');
+      if (trace) {
+        trace.textContent = `P = ${rho.toLocaleString()} × 9.8 × ${h.toFixed(2)} = ${Math.round(P).toLocaleString()} Pa (${kPa.toFixed(2)} kPa) · F_B = ${fBot} − ${fTop} = ${fb} N`;
+      }
+
+      updatePressureChart(h, rho);
+    }
+
+    function initPressureChart() {
+      const canvas = document.getElementById('pressureDepthChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const depths = [0, 2, 4, 6, 8, 10, 12, 15];
+      const c1 = getCssToken('--data-1');
+      const c2 = getCssToken('--data-2');
+      const c3 = getCssToken('--data-3');
+
+      pressureChartInstance = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: depths.map(function (d) { return `${d} m`; }),
+          datasets: [
+            {
+              label: `Freshwater (1,000 kg/m³)`,
+              data: depths.map(function (d) { return +(1000 * 9.8 * d / 1000).toFixed(2); }),
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              tension: 0
+            },
+            {
+              label: `Seawater (1,025 kg/m³)`,
+              data: depths.map(function (d) { return +(1025 * 9.8 * d / 1000).toFixed(2); }),
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0
+            },
+            {
+              label: `Orange Juice (1,050 kg/m³)`,
+              data: depths.map(function (d) { return +(1050 * 9.8 * d / 1000).toFixed(2); }),
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 2.5,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: `Liquid Pressure (kPa) vs. Depth (m) — Denser Liquids Exert Higher Pressure`,
+              font: { family: `Times New Roman, serif`, size: 14, weight: `bold` }
+            },
+            legend: {
+              position: 'bottom',
+              labels: { font: { family: `IBM Plex Mono, monospace`, size: 11 } }
+            }
+          },
+          scales: {
+            y: {
+              title: { display: true, text: `Pressure (kPa)` },
+              beginAtZero: true
+            },
+            x: {
+              title: { display: true, text: `Depth h (m)` }
+            }
+          }
+        }
+      });
+    }
+
+    function updatePressureChart() {
+      if (pressureChartInstance) {
+        pressureChartInstance.update('none');
+      }
+    }
+
+    // --- SIMULATOR 17A: LEVER & MOMENTS ---
+    function applySim17Preset(preset) {
+      const fccw = document.getElementById('sim17-fccw');
+      const lccw = document.getElementById('sim17-lccw');
+      const fcw = document.getElementById('sim17-fcw');
+      const lcw = document.getElementById('sim17-lcw');
+      const note = document.getElementById('sim17-preset-note');
+      if (!fccw || !lccw || !fcw || !lcw) return;
+
+      if (preset === 'balanced_eq') {
+        fccw.value = 20; lccw.value = 50; fcw.value = 10; lcw.value = 100;
+        if (note) note.textContent = `Balanced Lever: 20 N × 0.50 m = 10.00 Nm CCW matches 10 N × 1.00 m = 10.00 Nm CW.`;
+      } else if (preset === 'p174_single') {
+        fccw.value = 0; lccw.value = 50; fcw.value = 30; lcw.value = 50;
+        if (note) note.textContent = `Textbook p. 174: Convert 50 cm → 0.50 m first! M_CW = 30 N × 0.50 m = 15.00 Nm Clockwise.`;
+      } else if (preset === 'p174_multi') {
+        fccw.value = 55; lccw.value = 100; fcw.value = 38; lcw.value = 200;
+        if (note) note.textContent = `Multi-Force Equivalent (pp. 174–175): ΣM_CW = 76.00 Nm vs. ΣM_CCW = 55.00 Nm → Rotates Clockwise.`;
+      } else if (preset === 'p175_unknown') {
+        fccw.value = 5; lccw.value = 40; fcw.value = 4; lcw.value = 50;
+        if (note) note.textContent = `Textbook p. 175 Balance Check: Left 5.0 N × 0.40 m = 2.00 Nm CCW balances Right (F = 3.6 N @ 0.5 m + 2.0 N @ 0.1 m = 2.00 Nm CW).`;
+      }
+      updateSim17();
+    }
+
+    function updateSim17() {
+      const fccwEl = document.getElementById('sim17-fccw');
+      const lccwEl = document.getElementById('sim17-lccw');
+      const fcwEl = document.getElementById('sim17-fcw');
+      const lcwEl = document.getElementById('sim17-lcw');
+      if (!fccwEl || !lccwEl || !fcwEl || !lcwEl) return;
+
+      const fccw = parseFloat(fccwEl.value);
+      const lccwCm = parseFloat(lccwEl.value);
+      const lccwM = lccwCm / 100;
+
+      const fcw = parseFloat(fcwEl.value);
+      const lcwCm = parseFloat(lcwEl.value);
+      const lcwM = lcwCm / 100;
+
+      const mCCW = fccw * lccwM;
+      const mCW = fcw * lcwM;
+
+      const fccwVal = document.getElementById('sim17-fccw-val');
+      if (fccwVal) fccwVal.textContent = `${fccw.toFixed(1)} N`;
+      const lccwVal = document.getElementById('sim17-lccw-val');
+      if (lccwVal) lccwVal.textContent = `${lccwCm} cm (${lccwM.toFixed(2)} m)`;
+
+      const fcwVal = document.getElementById('sim17-fcw-val');
+      if (fcwVal) fcwVal.textContent = `${fcw.toFixed(1)} N`;
+      const lcwVal = document.getElementById('sim17-lcw-val');
+      if (lcwVal) lcwVal.textContent = `${lcwCm} cm (${lcwM.toFixed(2)} m)`;
+
+      const outCCW = document.getElementById('sim17-out-mccw');
+      if (outCCW) outCCW.textContent = `${mCCW.toFixed(2)} Nm`;
+      const outCW = document.getElementById('sim17-out-mcw');
+      if (outCW) outCW.textContent = `${mCW.toFixed(2)} Nm`;
+
+      const diff = mCW - mCCW;
+      let angle = 0;
+      let statusTxt = `Balanced (ΣM_CW = ΣM_CCW)`;
+      if (Math.abs(diff) > 0.05) {
+        angle = Math.max(-14, Math.min(14, diff * 0.45));
+        statusTxt = diff > 0 ? `Turns Clockwise (+${diff.toFixed(2)} Nm)` : `Turns Counter-Clockwise (+${Math.abs(diff).toFixed(2)} Nm)`;
+      }
+      const outStatus = document.getElementById('sim17-out-status');
+      if (outStatus) outStatus.textContent = statusTxt;
+
+      const beam = document.getElementById('sim17-beam');
+      if (beam) beam.setAttribute('transform', `translate(320, 134) rotate(${angle.toFixed(1)})`);
+
+      const ccwX = -(lccwCm / 200) * 215;
+      const cwX = (lcwCm / 200) * 215;
+
+      const ccwGroup = document.getElementById('sim17-ccw-group');
+      if (ccwGroup) ccwGroup.setAttribute('transform', `translate(${ccwX.toFixed(1)}, -8)`);
+      const cwGroup = document.getElementById('sim17-cw-group');
+      if (cwGroup) cwGroup.setAttribute('transform', `translate(${cwX.toFixed(1)}, -8)`);
+
+      const sFccw = document.getElementById('sim17-svg-fccw');
+      if (sFccw) sFccw.textContent = `${fccw.toFixed(1)} N`;
+      const sLccw = document.getElementById('sim17-svg-lccw');
+      if (sLccw) sLccw.textContent = `${lccwM.toFixed(2)} m`;
+
+      const sFcw = document.getElementById('sim17-svg-fcw');
+      if (sFcw) sFcw.textContent = `${fcw.toFixed(1)} N`;
+      const sLcw = document.getElementById('sim17-svg-lcw');
+      if (sLcw) sLcw.textContent = `${lcwM.toFixed(2)} m`;
+    }
+
+    // --- SIMULATOR 18A: POLES & DOMAINS ---
+    function updateSim18Poles() {
+      const leftSel = document.getElementById('sim18-left-pole');
+      const rightSel = document.getElementById('sim18-right-obj');
+      if (!leftSel || !rightSel) return;
+
+      const lPole = leftSel.value; // N or S facing right
+      const rObj = rightSel.value;  // N, S, IRON, AL
+
+      const lBack = document.getElementById('sim18-l-back');
+      const lFront = document.getElementById('sim18-l-front');
+      if (lBack && lFront) {
+        lBack.textContent = lPole === 'N' ? 'S' : 'N';
+        lFront.textContent = lPole;
+      }
+
+      const rBox1 = document.getElementById('sim18-r-box1');
+      const rBox2 = document.getElementById('sim18-r-box2');
+      const rFront = document.getElementById('sim18-r-front');
+      const rBack = document.getElementById('sim18-r-back');
+      const outTxt = document.getElementById('sim18-outcome-txt');
+      const cap = document.getElementById('sim18-pole-caption');
+      const arcTop = document.getElementById('sim18-arc-top');
+      const arcMid = document.getElementById('sim18-arc-mid');
+      const arcBot = document.getElementById('sim18-arc-bot');
+
+      if (!rBox1 || !rBox2 || !rFront || !rBack || !outTxt || !cap) return;
+
+      if (rObj === 'IRON') {
+        rBox1.setAttribute('fill', 'var(--surface-container-high)');
+        rBox2.setAttribute('fill', 'var(--surface-container-high)');
+        rFront.setAttribute('fill', 'var(--on-surface)');
+        rBack.setAttribute('fill', 'var(--on-surface)');
+        rFront.textContent = `Fe`;
+        rBack.textContent = `Iron`;
+        outTxt.textContent = `ATTRACT (ดูด): Induced Domains`;
+        cap.textContent = `Unmagnetized iron is ALWAYS attracted to either pole—never repels.`;
+        if (arcTop) arcTop.setAttribute('opacity', '1');
+        if (arcMid) arcMid.setAttribute('opacity', '1');
+        if (arcBot) arcBot.setAttribute('opacity', '1');
+      } else if (rObj === 'AL') {
+        rBox1.setAttribute('fill', 'var(--surface-container)');
+        rBox2.setAttribute('fill', 'var(--surface-container)');
+        rFront.setAttribute('fill', 'var(--on-surface-variant)');
+        rBack.setAttribute('fill', 'var(--on-surface-variant)');
+        rFront.textContent = `Al`;
+        rBack.textContent = `Non`;
+        outTxt.textContent = `NO FORCE: Non-Magnetic`;
+        cap.textContent = `Aluminum has no magnetic domains—neither attracted nor repelled.`;
+        if (arcTop) arcTop.setAttribute('opacity', '0.15');
+        if (arcMid) arcMid.setAttribute('opacity', '0.15');
+        if (arcBot) arcBot.setAttribute('opacity', '0.15');
+      } else {
+        rFront.setAttribute('fill', 'var(--on-primary)');
+        rBack.setAttribute('fill', 'var(--on-primary)');
+        rFront.textContent = rObj;
+        rBack.textContent = rObj === 'N' ? 'S' : 'N';
+        rBox1.setAttribute('fill', rObj === 'N' ? 'var(--data-4)' : 'var(--secondary)');
+        rBox2.setAttribute('fill', rObj === 'N' ? 'var(--secondary)' : 'var(--data-4)');
+
+        const isAttract = lPole !== rObj;
+        if (isAttract) {
+          outTxt.textContent = `ATTRACT (ดูด): ${lPole} ↔ ${rObj}`;
+          cap.textContent = `Opposite poles (${lPole}–${rObj}) attract; field lines connect N → S.`;
+          if (arcTop) arcTop.setAttribute('opacity', '1');
+          if (arcMid) arcMid.setAttribute('opacity', '1');
+          if (arcBot) arcBot.setAttribute('opacity', '1');
+        } else {
+          outTxt.textContent = `REPEL (ผลัก): ${lPole} ↔ ${rObj}`;
+          cap.textContent = `Like poles (${lPole}–${rObj}) REPEL—this is the definitive test for a true magnet!`;
+          if (arcTop) arcTop.setAttribute('opacity', '0.35');
+          if (arcMid) arcMid.setAttribute('opacity', '0.1');
+          if (arcBot) arcBot.setAttribute('opacity', '0.35');
+        }
+      }
+    }
+
+    function updateSim18Domains(val) {
+      const pct = parseInt(val, 10) || 0;
+      const lbl = document.getElementById('sim18-domain-label');
+      const cap = document.getElementById('sim18-domain-caption');
+      const svg = document.getElementById('sim18-domain-svg');
+      if (!svg) return;
+
+      if (lbl) {
+        lbl.textContent = pct === 0
+          ? `0% (Random / Non-Magnet)`
+          : (pct < 80 ? `${pct}% (Partially Magnetized)` : `${pct}% (Aligned = True Magnet)`);
+      }
+      if (cap) {
+        cap.textContent = pct < 50
+          ? `Domains point randomly and cancel out: iron is a magnetic material, NOT yet a magnet.`
+          : `Domains align in one direction: their atomic magnetic fields combine into a net N–S magnet.`;
+      }
+
+      // Deterministic angles that converge to 0 deg (pointing right) as pct approaches 100
+      const baseAngles = [42, -135, 110, -55, 165, -20, 88, -105, 145, -75, 25, -160];
+      const svgNS = `http://www.w3.org/2000/svg`;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      const bg = document.createElementNS(svgNS, 'rect');
+      bg.setAttribute('x', '10');
+      bg.setAttribute('y', '12');
+      bg.setAttribute('width', '360');
+      bg.setAttribute('height', '126');
+      bg.setAttribute('rx', '6');
+      bg.setAttribute('fill', 'var(--surface-container-low)');
+      bg.setAttribute('stroke', 'var(--outline)');
+      bg.setAttribute('stroke-width', '1.5');
+      svg.appendChild(bg);
+
+      const factor = 1 - (pct / 100);
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 4; col++) {
+          const idx = row * 4 + col;
+          const cx = 55 + col * 90;
+          const cy = 38 + row * 37;
+          const angle = baseAngles[idx] * factor;
+
+          const g = document.createElementNS(svgNS, 'g');
+          g.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${angle.toFixed(1)})`);
+
+          const box = document.createElementNS(svgNS, 'rect');
+          box.setAttribute('x', '-26');
+          box.setAttribute('y', '-12');
+          box.setAttribute('width', '52');
+          box.setAttribute('height', '24');
+          box.setAttribute('rx', '3');
+          box.setAttribute('fill', pct >= 80 ? 'var(--secondary-soft)' : 'var(--surface-container)');
+          box.setAttribute('stroke', pct >= 80 ? 'var(--secondary)' : 'var(--outline-variant)');
+          g.appendChild(box);
+
+          const line = document.createElementNS(svgNS, 'line');
+          line.setAttribute('x1', '-16');
+          line.setAttribute('y1', '0');
+          line.setAttribute('x2', '12');
+          line.setAttribute('y2', '0');
+          line.setAttribute('stroke', pct >= 80 ? 'var(--data-4)' : 'var(--on-surface-variant)');
+          line.setAttribute('stroke-width', '2.5');
+          g.appendChild(line);
+
+          const head = document.createElementNS(svgNS, 'polygon');
+          head.setAttribute('points', '18,0 10,-5 10,5');
+          head.setAttribute('fill', pct >= 80 ? 'var(--data-4)' : 'var(--on-surface-variant)');
+          g.appendChild(head);
+
+          svg.appendChild(g);
+        }
+      }
+    }
+
+    // --- SIMULATOR 20A: ELECTROMAGNET & GENERATOR ---
+    function toggleEmPower() {
+      emPowerOn = !emPowerOn;
+      const btn = document.getElementById('em-power-btn');
+      if (btn) btn.textContent = emPowerOn ? `Power: ON` : `Power: OFF`;
+      updateElectromagnet();
+    }
+
+    function flipEmPolarity() {
+      emPolarNormal = !emPolarNormal;
+      updateElectromagnet();
+    }
+
+    function updateElectromagnet() {
+      const coilsEl = document.getElementById('em-coils');
+      const coils = coilsEl ? parseInt(coilsEl.value, 10) : 12;
+      const lbl = document.getElementById('em-coils-label');
+      if (lbl) {
+        const tier = coils <= 8 ? `Low` : (coils <= 16 ? `Medium` : `Strong`);
+        lbl.textContent = `${coils} Turns (${tier})`;
+      }
+
+      const loopsGroup = document.getElementById('em-coil-loops');
+      if (loopsGroup) {
+        const svgNS = `http://www.w3.org/2000/svg`;
+        while (loopsGroup.firstChild) loopsGroup.removeChild(loopsGroup.firstChild);
+        const count = Math.min(18, Math.max(4, Math.round(coils * 0.75)));
+        const stepX = 210 / count;
+        for (let i = 0; i < count; i++) {
+          const x = 85 + i * stepX;
+          const wire = document.createElementNS(svgNS, 'rect');
+          wire.setAttribute('x', String(x));
+          wire.setAttribute('y', '58');
+          wire.setAttribute('width', '4');
+          wire.setAttribute('height', '44');
+          wire.setAttribute('rx', '2');
+          wire.setAttribute('fill', emPowerOn ? 'var(--primary-container)' : 'var(--data-context)');
+          wire.setAttribute('stroke', 'var(--outline)');
+          wire.setAttribute('stroke-width', '0.8');
+          loopsGroup.appendChild(wire);
+        }
+      }
+
+      const lBg = document.getElementById('em-pole-l-bg');
+      const lTxt = document.getElementById('em-pole-l-txt');
+      const rBg = document.getElementById('em-pole-r-bg');
+      const rTxt = document.getElementById('em-pole-r-txt');
+      const status = document.getElementById('em-svg-status');
+
+      if (!lBg || !lTxt || !rBg || !rTxt || !status) return;
+
+      if (!emPowerOn) {
+        lBg.setAttribute('fill', 'var(--surface-container-high)');
+        rBg.setAttribute('fill', 'var(--surface-container-high)');
+        lTxt.setAttribute('fill', 'var(--on-surface-variant)');
+        rTxt.setAttribute('fill', 'var(--on-surface-variant)');
+        lTxt.textContent = `--`;
+        rTxt.textContent = `--`;
+        status.textContent = `CURRENT OFF · SOFT IRON DOMAINS SCRAMBLED · NO MAGNETISM`;
+      } else {
+        lTxt.setAttribute('fill', 'var(--on-primary)');
+        rTxt.setAttribute('fill', 'var(--on-primary)');
+        if (emPolarNormal) {
+          lBg.setAttribute('fill', 'var(--data-4)');
+          rBg.setAttribute('fill', 'var(--secondary)');
+          lTxt.textContent = `N`;
+          rTxt.textContent = `S`;
+        } else {
+          lBg.setAttribute('fill', 'var(--secondary)');
+          rBg.setAttribute('fill', 'var(--data-4)');
+          lTxt.textContent = `S`;
+          rTxt.textContent = `N`;
+        }
+        status.textContent = `CURRENT ON · ${coils} TURNS · POLES ACTIVE`;
+      }
+    }
+
+    function setGeneratorVisual(pos, currentMa) {
+      const mag = document.getElementById('gen-magnet');
+      const txt = document.getElementById('gen-current-txt');
+      const lbl = document.getElementById('gen-pos-label');
+
+      const xPos = 150 + (pos / 100) * 90;
+      if (mag) mag.setAttribute('transform', `translate(${xPos.toFixed(1)}, 64)`);
+
+      const isMoving = Math.abs(currentMa) > 0.2;
+      if (txt) {
+        txt.textContent = isMoving
+          ? `CURRENT: ${currentMa > 0 ? '+' : ''}${currentMa.toFixed(1)} mA (FLOWING)`
+          : `CURRENT: 0.0 mA (STILL)`;
+        txt.setAttribute('fill', isMoving ? 'var(--primary-container)' : 'var(--on-primary)');
+      }
+      if (lbl) {
+        lbl.textContent = isMoving
+          ? `Moving (${currentMa.toFixed(1)} mA induced!)`
+          : `Position ${pos} (Stopped → 0 mA)`;
+      }
+    }
+
+    function manualMoveGenerator(val) {
+      if (genOscInterval) {
+        clearInterval(genOscInterval);
+        genOscInterval = null;
+        const btn = document.getElementById('gen-osc-btn');
+        if (btn) btn.textContent = `Start Oscillating Magnet`;
+      }
+      const pos = parseFloat(val);
+      const delta = pos - genLastPos;
+      genLastPos = pos;
+      const induced = Math.max(-18, Math.min(18, delta * 1.4));
+      setGeneratorVisual(pos, induced);
+
+      if (genStopTimeout) clearTimeout(genStopTimeout);
+      genStopTimeout = setTimeout(function () {
+        setGeneratorVisual(pos, 0);
+      }, 280);
+    }
+
+    function toggleGeneratorOsc() {
+      const btn = document.getElementById('gen-osc-btn');
+      const slider = document.getElementById('gen-pos-slider');
+      if (genOscInterval) {
+        clearInterval(genOscInterval);
+        genOscInterval = null;
+        if (btn) btn.textContent = `Start Oscillating Magnet`;
+        setGeneratorVisual(genLastPos, 0);
+        return;
+      }
+      if (btn) btn.textContent = `Pause Oscillation`;
+      genOscInterval = setInterval(function () {
+        genPhase += 0.16;
+        const pos = Math.sin(genPhase) * 85;
+        const vel = Math.cos(genPhase) * 14.5;
+        genLastPos = pos;
+        if (slider) slider.value = Math.round(pos);
+        setGeneratorVisual(pos, vel);
+      }, 60);
+    }
+
+    function stopGeneratorNow() {
+      if (genOscInterval) {
+        clearInterval(genOscInterval);
+        genOscInterval = null;
+        const btn = document.getElementById('gen-osc-btn');
+        if (btn) btn.textContent = `Start Oscillating Magnet`;
+      }
+      setGeneratorVisual(genLastPos, 0);
+    }
+
+    // --- QUIZ ASK -> REVEAL ---
+    function answerQuiz(qid, optIdx, isCorrect, btn) {
+      const card = document.querySelector(`.quiz-card[data-qid="${qid}"]`);
+      if (card) {
+        card.querySelectorAll('.quiz-opt-btn').forEach(function (b) {
+          b.classList.remove('selected-correct', 'selected-wrong');
+        });
+      }
+      if (btn) {
+        btn.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+      }
+
+      const rev = document.getElementById(`${qid}-reveal`);
+      if (rev) rev.classList.add('visible');
+
+      const st = document.getElementById(`${qid}-status`);
+      if (st) st.textContent = isCorrect ? `Correct` : `Review Trap`;
+
+      appState.quizAnswers[qid] = { optIdx: optIdx, isCorrect: isCorrect };
+      updateQuizScoreBanner();
+      persistState();
+    }
+
+    function updateQuizScoreBanner() {
+      const banner = document.getElementById('quiz-score-banner');
+      if (!banner) return;
+      const keys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      keys.forEach(function (k) {
+        if (appState.quizAnswers[k] && appState.quizAnswers[k].isCorrect) correctCount++;
+      });
+      banner.textContent = `Quiz Progress: ${keys.length} / 4 Answered · ${correctCount} Correct`;
+    }
+
+    // --- SCROLLSPY FOR TOC ---
+    function setupScrollSpy() {
+      if (typeof IntersectionObserver === 'undefined') return;
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            document.querySelectorAll('.toc-link').forEach(function (lnk) {
+              if (lnk.dataset.sec === id) lnk.classList.add('active');
+              else lnk.classList.remove('active');
+            });
+            const sel = document.getElementById('mobile-jump-select');
+            if (sel && sel.value !== id) sel.value = id;
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      ALL_SECTIONS.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    // --- RESTORE STATE & INIT ---
+    function restoreStateUI(saved) {
+      if (!saved) return;
+      if (Array.isArray(saved.completedSections)) {
+        appState.completedSections = saved.completedSections;
+      }
+      if (Array.isArray(saved.revealedRQs)) {
+        appState.revealedRQs = saved.revealedRQs;
+        appState.revealedRQs.forEach(function (rqId) {
+          const box = document.getElementById(rqId);
+          if (box) {
+            box.classList.add('open');
+            const card = box.closest('.rq-card');
+            const b = card ? card.querySelector('button') : null;
+            if (b) b.textContent = `Hide Answer`;
+          }
+        });
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+        appState.quizAnswers = saved.quizAnswers;
+        Object.keys(appState.quizAnswers).forEach(function (qid) {
+          const ans = appState.quizAnswers[qid];
+          const card = document.querySelector(`.quiz-card[data-qid="${qid}"]`);
+          if (card) {
+            const btns = card.querySelectorAll('.quiz-opt-btn');
+            if (btns[ans.optIdx]) {
+              btns[ans.optIdx].classList.add(ans.isCorrect ? 'selected-correct' : 'selected-wrong');
+            }
+          }
+          const rev = document.getElementById(`${qid}-reveal`);
+          if (rev) rev.classList.add('visible');
+          const st = document.getElementById(`${qid}-status`);
+          if (st) st.textContent = ans.isCorrect ? `Correct` : `Review Trap`;
+        });
+      }
+      updateProgressUI();
+    }
+
+    async function initApp() {
+      initPressureChart();
+      updateSim16();
+      updateSim17();
+      updateSim18Poles();
+      updateSim18Domains(0);
+      updateElectromagnet();
+      setupScrollSpy();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreStateUI(saved);
+        } catch (err) {
+          // Graceful fallback if no saved state yet
+        }
+        if (typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+      updateProgressUI();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
